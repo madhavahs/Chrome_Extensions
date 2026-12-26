@@ -20,10 +20,12 @@ import {
   activateLicenseKey,
   canExportChat,
   canUseCustomRules,
+  DODO_CHECKOUT_URLS,
   FREE_MONTHLY_EXPORT_LIMIT,
   getRemainingFreeExports,
   LicenseState,
   recordExport,
+  revalidateLicenseIfNeeded,
 } from '../core/licenseHooks';
 import {
   BUILTIN_DETECTORS,
@@ -80,7 +82,11 @@ export default function App() {
     ]);
     setSettings(s);
     setReplacements(r);
-    setLicense(l);
+    const validatedLicense = await revalidateLicenseIfNeeded(l);
+    if (validatedLicense !== l) {
+      await saveLicenseState(validatedLicense);
+    }
+    setLicense(validatedLicense);
     setVault(v);
   }
 
@@ -427,16 +433,34 @@ export default function App() {
                   ))}
                 </div>
               ) : (
-                <div className="bg-slate-900/60 border border-slate-800 rounded-lg p-3 space-y-2">
+                <div className="bg-slate-900/60 border border-slate-800 rounded-lg p-3 space-y-2.5">
                   <p className="text-xs text-slate-400 flex items-center gap-1.5">
                     <Lock className="w-3.5 h-3.5 text-amber-400" />
                     Unlock Pro for custom regex rules &amp; unlimited exports.
                   </p>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <a
+                      href={DODO_CHECKOUT_URLS.monthly}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-center py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-medium"
+                    >
+                      Monthly • $1.99/mo
+                    </a>
+                    <a
+                      href={DODO_CHECKOUT_URLS.yearly}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-center py-1.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-[11px] font-semibold"
+                    >
+                      Yearly • $9.99/yr
+                    </a>
+                  </div>
                   <div className="flex gap-1.5">
                     <input
                       value={licenseInput}
                       onChange={(e) => setLicenseInput(e.target.value)}
-                      placeholder="PV-XXXX-XXXX-XXXX"
+                      placeholder="Paste Dodo license key..."
                       className="flex-1 bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs font-mono"
                     />
                     <button

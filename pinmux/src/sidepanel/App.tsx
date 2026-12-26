@@ -25,7 +25,9 @@ import {
 import {
   activateLicenseKey,
   createDefaultLicenseState,
+  DODO_CHECKOUT_URLS,
   LicenseState,
+  revalidateLicenseIfNeeded,
 } from '../core/licenseHooks';
 import {
   filterPins,
@@ -60,9 +62,14 @@ export default function App() {
   const [svdText, setSvdText] = useState('');
 
   useEffect(() => {
-    void chrome.storage.local.get('pm_license').then((res) => {
+    void chrome.storage.local.get('pm_license').then(async (res) => {
       if (res.pm_license) {
-        setLicense(res.pm_license as LicenseState);
+        const stored = res.pm_license as LicenseState;
+        const validated = await revalidateLicenseIfNeeded(stored);
+        if (validated !== stored) {
+          await chrome.storage.local.set({ pm_license: validated });
+        }
+        setLicense(validated);
       }
     });
   }, []);
@@ -433,18 +440,36 @@ export default function App() {
             </section>
 
             {!license.isPro && (
-              <section className="bg-slate-900/70 border border-slate-800 rounded-xl p-3 space-y-2">
+              <section className="bg-slate-900/70 border border-slate-800 rounded-xl p-3 space-y-2.5">
                 <div className="text-xs font-semibold text-amber-300">
-                  Unlock PinMux Pro ($9 one-time or $2.99/mo)
+                  Unlock PinMux Pro ($1.99/mo or $9.99/yr)
                 </div>
                 <p className="text-[11px] text-slate-400">
                   Unlocks ESP32-S3, STM32F411 Black Pill, nRF52840, and CMSIS-SVD register parsing.
                 </p>
+                <div className="grid grid-cols-2 gap-1.5">
+                  <a
+                    href={DODO_CHECKOUT_URLS.monthly}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-center py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-medium"
+                  >
+                    Monthly • $1.99/mo
+                  </a>
+                  <a
+                    href={DODO_CHECKOUT_URLS.yearly}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-center py-1.5 rounded bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-[11px] font-semibold"
+                  >
+                    Yearly • $9.99/yr
+                  </a>
+                </div>
                 <div className="flex gap-1.5">
                   <input
                     value={licenseInput}
                     onChange={(e) => setLicenseInput(e.target.value)}
-                    placeholder="PM-XXXX-XXXX-XXXX"
+                    placeholder="Paste Dodo license key..."
                     className="flex-1 bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs font-mono"
                   />
                   <button
