@@ -11,7 +11,7 @@
 - Your masked-secret session map, detector settings, and exported chat Vault are stored locally on your device via `chrome.storage.local` and never leave your machine.
 
 ## 2. Network Requests
-MaskTab makes **zero** background telemetry or analytics requests. The only external network request occurs if you voluntarily enter a Pro license key in the **Unlock** field, which sends that license key directly to LemonSqueezy (`https://api.lemonsqueezy.com/v1/licenses/activate`) solely to verify your purchase.
+MaskTab makes **zero** background telemetry or analytics requests. The only external network request occurs if you voluntarily enter a Pro license key in the **Unlock** field, which sends that license key directly to Dodo Payments (`https://live.dodopayments.com/licenses/activate` and `https://live.dodopayments.com/licenses/validate`) solely to verify and maintain your subscription.
 
 ## 3. Permissions Used
 - **`storage`**: Saves your local settings, masked secret map, and exported chat Vault on your device.

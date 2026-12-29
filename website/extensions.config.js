@@ -30,8 +30,8 @@ window.SITE_CONFIG = {
         "Pro: Unlimited exports + Custom Regex rules",
       ],
       storeUrl: "#", // <-- Paste Edge Add-ons / Chrome Web Store URL when live
-      monthlyCheckoutUrl: "#", // <-- Paste Dodo Payments $1.99/mo link
-      yearlyCheckoutUrl: "#", // <-- Paste Dodo Payments $9.99/yr link
+      monthlyCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0Nv9BNMU1e9IH9OSnNT85?quantity=1",
+      yearlyCheckoutUrl: "https://checkout.dodopayments.com/buy/pdt_0Nv9cHlk8PHw1Nzz30Q6W?quantity=1",
     },
     {
       id: "pinmux",
