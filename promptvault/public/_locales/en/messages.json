@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "MaskTab — AI Secret Guard & RAM Reset",
+    "description": "Extension name"
+  },
+  "appDesc": {
+    "message": "Catch accidental API key & PII leaks before sending to AI chats, and export & reset bloated AI tabs in one click. 100% local.",
+    "description": "Extension description"
+  }
+}

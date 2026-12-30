@@ -2,5 +2,6 @@ node_modules/
 dist/
 *.zip
 *.mp4
+!website/assets/masktab-intro.mp4
 .DS_Store
 Thumbs.db

@@ -74,6 +74,13 @@
         border: 1px solid rgba(16, 185, 129, 0.3);
       }
       .desc { color: var(--muted); font-size: 0.95rem; }
+      .demo-video {
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: #020617;
+        max-height: 220px;
+      }
       ul.features { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; }
       ul.features li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
 
@@ -198,6 +205,7 @@
                 </div>
               </div>
               <p class="desc">${ext.shortDesc}</p>
+              ${ext.videoUrl ? `<video class="demo-video" src="${ext.videoUrl}" controls playsinline preload="metadata"></video>` : ""}
               <ul class="features">
                 ${ext.features.map((f) => `<li>${f}</li>`).join("")}
               </ul>

@@ -21,6 +21,7 @@ window.SITE_CONFIG = {
       name: "MaskTab",
       badge: "AI Privacy & Memory",
       icon: "assets/masktab.png",
+      videoUrl: "assets/masktab-intro.mp4",
       shortDesc:
         "Catch & mask accidental API key, token, and .env leaks before sending to ChatGPT, Claude, Gemini, Perplexity, or DeepSeek — plus 1-click Markdown export & RAM reset.",
       features: [

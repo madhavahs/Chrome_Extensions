@@ -1,5 +1,6 @@
 {
   "manifest_version": 3,
+  "default_locale": "en",
   "name": "MaskTab — AI Secret Guard & RAM Reset",
   "version": "1.0.0",
   "description": "Catch accidental API key & PII leaks before sending to AI chats, and export & reset bloated AI tabs in one click. 100% local.",
